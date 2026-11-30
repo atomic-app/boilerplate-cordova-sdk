@@ -269,6 +269,8 @@ function updatePushButtons() {
   document.querySelector('#deregisterBtn').disabled = !loggedIn;
 }
 
+// Mirrors the push status to the screen as well as the console, so the flow can be followed on a
+// device without attaching a debugger.
 function setPushStatus(message, state) {
   const status = document.querySelector('#pushStatus');
   status.textContent = message;

@@ -36,13 +36,17 @@ when resolving one:
   `config.xml` and `package.json` among them - so a sync PR conflicts routinely. That is expected,
   not a sign anything is wrong. Resolve conflicts on `qa`, keeping the QA rigs and internal
   defaults, and take `main`'s version of anything customer-facing.
+- Not every customer-facing file can be taken verbatim, though. `www/index.html`'s Content
+  Security Policy is the standing example: `main` keeps `script-src` to `'self'`, because 26.3.0
+  renders stream containers into a shadow root and loads no remote script. `qa` also runs
+  pre-26.3.0 bundles, which render each container into a srcdoc iframe that loads
+  `iframe-manager.js` from the release host it was built for, so `qa` keeps `https://*.atomic.io`
+  in `script-src`.
 - A change on `main` can need a matching change to a QA rig before it is testable - a new SDK
   option usually wants a control in the header, for example - and that work belongs in the sync
   PR.
 - Merging is the point at which someone confirms `qa` still builds and still tests what it is
   meant to, which CI alone does not establish.
-
-If the workflow is ever unavailable, the same thing by hand:
 
 ## Choosing the SDK bundle
 
