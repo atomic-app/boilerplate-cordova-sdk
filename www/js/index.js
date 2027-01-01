@@ -261,7 +261,14 @@ async function registerDeviceForNotificationsWhenReady() {
     return;
   }
 
-  hasRegisteredForNotifications = registered;
+  // The SDK resolves true only when the register request returned a 200. Anything else resolves
+  // false, so check it before reporting that the device is registered.
+  if (!registered) {
+    setPushStatus('This device was not registered for notifications.', 'error');
+    return;
+  }
+
+  hasRegisteredForNotifications = true;
   setPushStatus('This device is registered for notifications.', 'success');
 }
 
